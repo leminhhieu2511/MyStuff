@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "YT Ad Shield",
+  "version": "0.1.0",
+  "description": "Blocks YouTube ads: strips ad data from player/feed responses, hides ad slots and skips any video ad that slips through.",
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "yt_ads", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["hide-ads.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "YT Ad Shield",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-ad-shield@local",
+      "strict_min_version": "128.0"
+    }
+  }
+}

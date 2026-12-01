@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Token Keeper (local)",
+  "version": "1.0.0",
+  "description": "Scan the current tab for access tokens (localStorage, sessionStorage, cookies) and keep them locally for dev/testing.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Token Keeper"
+  },
+  "permissions": ["storage", "activeTab", "scripting", "cookies"],
+  "host_permissions": ["<all_urls>"]
+}

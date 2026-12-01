@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>📝 Lang Helper</h1>
+    <div class="seg" id="engine">
+      <button data-engine="claude">Claude</button>
+      <button data-engine="free">Miễn phí</button>
+    </div>
+  </header>
+
+  <details id="settings">
+    <summary>⚙️ Cài đặt Claude</summary>
+    <label>Anthropic API key
+      <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off" />
+    </label>
+    <label>Model
+      <select id="model">
+        <option value="claude-opus-5-5">Claude Opus 5.5 (tốt nhất)</option>
+        <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (rẻ, nhanh)</option>
+      </select>
+    </label>
+    <p class="muted">Key được lưu trong chrome.storage.local của trình duyệt (dạng plain text).</p>
+  </details>
+
+  <textarea id="input" rows="8" placeholder="Nhập hoặc dán đoạn văn bản… (hoặc bôi đen text trên trang → chuột phải → Lang Helper)"></textarea>
+
+  <div class="controls">
+    <label>Ngôn ngữ nguồn
+      <select id="source">
+        <option value="auto">Tự nhận diện</option>
+        <option value="da">Dansk</option>
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </label>
+    <label>Dịch sang
+      <select id="target">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en">English</option>
+        <option value="da">Dansk</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button id="btnGrammar">✔ Kiểm tra ngữ pháp</button>
+    <button id="btnTranslate">🌐 Dịch</button>
+  </div>
+
+  <div id="status" class="muted"></div>
+  <section id="result" hidden>
+    <div class="row">
+      <h2 id="resultTitle"></h2>
+      <span>
+        <button id="btnCopy" class="ghost">Copy</button>
+        <button id="btnUse" class="ghost">Dùng làm input</button>
+      </span>
+    </div>
+    <div id="resultMeta" class="muted"></div>
+    <div id="resultText" class="output"></div>
+    <ul id="issues"></ul>
+  </section>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

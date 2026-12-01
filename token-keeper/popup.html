@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>🔑 Token Keeper</h1>
+    <span id="host" class="muted"></span>
+  </header>
+
+  <section>
+    <div class="row">
+      <h2>Tìm thấy trên tab hiện tại</h2>
+      <button id="scan">Quét</button>
+    </div>
+    <div id="found" class="list"><p class="muted">Bấm "Quét" để tìm token.</p></div>
+  </section>
+
+  <section>
+    <details>
+      <summary>Thêm thủ công</summary>
+      <form id="manual">
+        <input id="m-label" placeholder="Tên (vd: API staging)" required />
+        <textarea id="m-value" placeholder="Giá trị token" rows="3" required></textarea>
+        <button type="submit">Lưu</button>
+      </form>
+    </details>
+  </section>
+
+  <section>
+    <div class="row">
+      <h2>Đã lưu</h2>
+      <span>
+        <button id="export" class="ghost">Export</button>
+        <button id="clear" class="ghost danger">Xoá hết</button>
+      </span>
+    </div>
+    <div id="saved" class="list"></div>
+  </section>
+
+  <div id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
